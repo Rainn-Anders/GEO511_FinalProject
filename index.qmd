@@ -3,19 +3,32 @@ title: "Modeling Horseshoe Crab Nesting Population Trends in Delaware Bay"
 author: Rainn Anderson
 date: today
 date-format: long
+execute:
+  echo: false
+  warning: false
+  message: false
 ---
-
 # Introduction
 
- How has the overexploitation of the American Horseshoe Crab (Limulus polyphemus) for commercial and biomedical harvesting impacted their Delaware Bay spawning populations? One of the oldest extant species, horseshoe crabs play a vital role in bay shore ecosystems. The Red Knot, among many other migratory birds, relies primarily on horseshoe crab eggs to complete its journey North. Specifically, this shorebird makes its final “pit stop” in Delaware Bay, the largest aggregation of horseshoe crab nesting sites. Since overharvesting of crabs has led to severe population declines in the past century, I am interested in determining how recent legislation passed regarding harvesting restrictions has affected spawning populations, particularly in the Delaware Bay shore region. By modeling historical citizen science occurrence data alongside annual spawning survey data, I intend to visualize fluctuations in horseshoe crab nesting sites. While this study will not prove correlation, it may provide insight as to how crab populations have changed since the establishment of anti-over-harvesting legislature.
+How has the overexploitation of the American Horseshoe Crab (*Limulus polyphemus*) for commercial and biomedical harvesting impacted their Delaware Bay spawning populations? One of the oldest extant marine lineages, horseshoe crabs play a pivotal role in coastal food webs across the bayshore. Migratory shorebirds—most notably the Red Knot (*Calidris canutus rufa*)—depend heavily on horseshoe crab eggs to refuel during their final spring stopover before completing their northward migration to Arctic breeding grounds.
+
+Because historical harvesting pressures drove steep population declines in the late twentieth century, this project explores how spawning patterns appear across Delaware Bay alongside harvesting restrictions. By pairing historical citizen science occurrence records from the Global Biodiversity Information Facility (GBIF) with standardized annual spawning survey data, this analysis visualizes spatiotemporal changes across 28 Delaware and New Jersey index beaches.
+
+::: {.callout-note appearance="simple"}
+## Project Scope
+This exploratory spatial analysis compares **1970–2026 GBIF citizen science occurrences** (within 2 km buffers of 28 index beaches) against **1999–2019 official Delaware Bay spawning survey metrics** to highlight trends, sampling differences, and ecological context rather than prove direct causal effect.
+:::
 
 # Materials and methods
 
-  The study area was first defined by drawing 28 survey beach coordinates from the Delaware Bay Horseshoe Crab Annual Spawning Survey. Using the rgbif package, citizen scientist observation data of L. polyphemus was curated for 1970 (pre-legislation) to 2026 (post-legislation). After creating buffer rings around the survey beaches, occurrence data was filtered and summarized by decade. The horseshoe crab spawning survey csv file (located in the /data folder) will be used to compare citizen science data to official survey records and further visualize population fluctuations. Specifically, I intend to use the Baywide Male & Female Spawning Activity and % Female Spawning in May columns to model changes in nesting sites.
- 
-## Load required packages
+The study area was defined using 28 index beach coordinates from the Delaware Bay Horseshoe Crab Annual Spawning Survey (13 in Delaware and 15 in New Jersey). Using the `rgbif` package, georeferenced citizen science observations of *L. polyphemus* were retrieved across the Delaware Bay bounding box (`38.7°N–39.6°N`, `-75.6°W to -74.8°W`) from 1970 to 2026. Each beach was projected to NAD83 / UTM Zone 18N (`EPSG:32618`) and buffered by 2 km to count decadal citizen science observations near nesting shorelines. Finally, these spatial occurrence patterns were compared against the official annual spawning survey dataset (`Horseshoe_Crab_Spawning_Survey_20261107.csv`, covering 1999–2019), focusing on Baywide Male and Female Spawning Activity, percentage of females spawning in May, and May water temperatures.
 
-```{r, message=F, warning=F}
+
+```{r}
+#| label: Load requried packages
+#| message: false
+#| warning: false
+
 library(tidyverse)
 library(leaflet)
 library(kableExtra)
@@ -24,116 +37,221 @@ library(widgetframe)
 library(rgbif)
 library(ggplot2)
 library(sf)
-knitr::opts_chunk$set(widgetframe_widgets_dir = 'widgets' ) 
-knitr::opts_chunk$set(cache=TRUE)  # cache the results for quick compiling
+
+knitr::opts_chunk$set(widgetframe_widgets_dir = "widgets")
+knitr::opts_chunk$set(cache = TRUE) # Cache results for faster compiling
 ```
 
-## Download and clean all required data
-
 ```{r}
-hsc_survey <- read_csv("data/Horseshoe_Crab_Spawning_Survey_20261107.csv") # Read csv from data folder
-#'
-glimpse(hsc_survey) # Important columns to note: Baywide Male & Female Spawning Activity, % Female Spawning in May
-#'
-# Create Delaware Bay Area Coordinates Data based off of 28 surveyed beaches
-#'
+#| label: Download and clean all required data
+#| message: false
+#| warning: false
+
+# Read official Delaware Bay spawning survey CSV from the data folder
+hsc_survey <- read_csv("data/Horseshoe_Crab_Spawning_Survey_20261107.csv", show_col_types = FALSE)
+
+# Create Delaware Bay coordinates table for the 28 surveyed index beaches
 beach_coords <- tibble(
   Beach_Name = c(
-    "Woodland Beach", "Pickering Beach", "Kitts Hummock", "Ted Harvey Wildlife Area", 
-    "Bowers Beach", "Bennetts Pier Beach", "Big Stone Beach", "Slaughter Beach", 
+    "Woodland Beach", "Pickering Beach", "Kitts Hummock", "Ted Harvey Wildlife Area",
+    "Bowers Beach", "Bennetts Pier Beach", "Big Stone Beach", "Slaughter Beach",
     "Prime Hook Beach", "Fowler Beach", "Broadkill Beach", "Lewes Beach", "Cape Henlopen Point",
-    "Fortescue Beach", "Gandys Beach", "Money Island", "East Point", "Thompson's Beach", 
-    "Moore's Beach", "Reeds Beach", "Cook's Beach", "Kimbles Beach", "Pierces Point", 
-    "Highs Beach", "Norbury's Landing", "Townbank", "North Cape May", "Sunset Beach"
-  ),
+    "Fortescue Beach", "Gandys Beach", "Money Island", "East Point",
+    "Moore's Beach", "Reeds Beach", "Cook's Beach", "Kimbles Beach",
+    "Highs Beach", "Norbury's Landing", "Thompson's Beach",
+    "Townbank", "North Cape May", "Pierces Point", "Sunset Beach"),
   State = c(
-    "DE", "DE", "DE", "DE", "DE", "DE", "DE", "DE", "DE", "DE", "DE", "DE", "DE",
-    "NJ", "NJ", "NJ", "NJ", "NJ", "NJ", "NJ", "NJ", "NJ", "NJ", "NJ", "NJ", "NJ", "NJ", "NJ"
-  ),
+    rep("DE", 13),
+    rep("NJ", 15)),
   Latitude = c(
-    39.3370, 39.1415, 39.1022, 39.0835, 39.0592, 39.0068, 38.9895, 38.9150, 
+    39.3370, 39.1415, 39.1022, 39.0835, 39.0592, 39.0068, 38.9895, 38.9150,
     38.8682, 38.8520, 38.8280, 38.7830, 38.8020,
-    39.2372, 39.2818, 39.2778, 39.1965, 39.1925, 39.1868, 39.1278, 39.1120, 
-    39.0985, 39.0768, 39.0620, 39.0435, 38.9912, 38.9725, 38.9370
-  ),
+    39.2372, 39.2818, 39.2778, 39.1965, 39.1925, 39.1868, 39.1278, 39.1120,
+    39.0985, 39.0768, 39.0620, 39.0435, 38.9912, 38.9725, 38.9370),
   Longitude = c(
-    -75.4740, -75.4095, -75.4005, -75.3940, -75.3970, -75.3582, -75.3180, -75.3060, 
+    -75.4740, -75.4095, -75.4005, -75.3940, -75.3970, -75.3582, -75.3180, -75.3060,
     -75.2440, -75.2280, -75.2070, -75.1480, -75.0930,
-    -75.1765, -75.2345, -75.2388, -75.0278, -74.9740, -74.9605, -74.8965, -74.8912, 
-    -74.8910, -74.9125, -74.9218, -74.9355, -74.9635, -74.9610, -74.9585
+    -75.1765, -75.2345, -75.2388, -75.0278, -74.9740, -74.9605, -74.8965, -74.8912,
+    -74.8910, -74.9125, -74.9218, -74.9355, -74.9635, -74.9610, -74.9585))
+
+# Retrieve georeferenced Limulus polyphemus occurrence records from GBIF
+hsc_gbif <- occ_data(
+  scientificName = "Limulus polyphemus",
+  decimalLatitude = "38.7,39.6",
+  decimalLongitude = "-75.6,-74.8",
+  hasCoordinate = TRUE,
+  year = "1970,2026",
+  limit = 3000
+)
+
+# Extract and filter valid coordinate records
+gbif_df <- hsc_gbif$data |>
+  filter(!is.na(decimalLongitude) & !is.na(decimalLatitude)) |>
+  select(decimalLongitude, decimalLatitude, year)
+```
+
+```{r}
+#| label: Convert to spatial objects and count modern occurrences near beaches
+#| message: false
+#| warning: false
+
+# Convert occurrence records and beach coordinates to WGS84 sf objects
+gbif_sf <- st_as_sf(gbif_df, coords = c("decimalLongitude", "decimalLatitude"), crs = 4326)
+beach_sf <- st_as_sf(beach_coords, coords = c("Longitude", "Latitude"), crs = 4326)
+
+# Reproject to NAD83 / UTM Zone 18N (meters) and generate 2 km buffers around beaches
+beach_buffers_2km <- st_buffer(st_transform(beach_sf, 32618), dist = 2000)
+gbif_proj <- st_transform(gbif_sf, 32618)
+
+# Spatially join GBIF occurrences to 2 km beach buffers and aggregate by decade
+gbif_trends <- gbif_proj |>
+  st_join(beach_buffers_2km, join = st_intersects) |>
+  st_drop_geometry() |>
+  drop_na(Beach_Name) |>
+  mutate(Decade = case_when(
+    year >= 1970 & year < 1980 ~ "1970s",
+    year >= 1980 & year < 1990 ~ "1980s",
+    year >= 1990 & year < 2000 ~ "1990s",
+    year >= 2000 & year < 2010 ~ "2000s",
+    year >= 2010 & year < 2020 ~ "2010s",
+    year >= 2020 ~ "2020s-present"
+  )) |>
+  group_by(Beach_Name, Decade, State) |>
+  summarise(Observation_Count = n(), .groups = "drop")
+
+# Complete all decade combinations with 0 counts so trend lines connect cleanly
+decades <- c("1970s", "1980s", "1990s", "2000s", "2010s", "2020s-present")
+
+gbif_complete <- gbif_trends |>
+  complete(nesting(Beach_Name, State), Decade = decades, fill = list(Observation_Count = 0)) |>
+  mutate(Decade = factor(Decade, levels = decades))
+```
+
+## Dataset Comparison
+
+```{r}
+#| label: comparison-table
+
+survey_summary <- tibble(
+  Source = c("Official Spawning Survey (CSV)", "Citizen Science / GBIF (rgbif)"),
+  `Time Span` = c("1999–2019 (21 survey years)", "1970–2026 (6 decadal bins)"),
+  `Spatial Scope` = c("17–26 surveyed beaches/yr (DE & NJ)", "28 index beaches + 2 km buffers"),
+  `Key Metrics` = c(
+    "Baywide Female & Male spawning activity, % May spawning, May water temp (°C), sex ratio",
+    "Georeferenced L. polyphemus observation counts inside 2 km beach buffers"
   )
 )
-#'
-hsc_gbif <- occ_data( # Get occurrence records from GBIF
-  scientificName = "Limulus polyphemus",
-  decimalLatitude = "38.7,39.6", # Set bounding box coordinates equal to study area
-  decimalLongitude = "-75.6,-74.8",
-  hasCoordinate = TRUE, # Return only records with lat/long data
-  year = "1970,2026", # Define temporal limits
-  limit = 3000) # Set record limit
-#'
-gbif_df <- hsc_gbif$data |> # Extract data frame from occurrence records
-  filter(!is.na(decimalLongitude) & !is.na(decimalLatitude)) |> # Only keep rows with lat/long data
-  select(decimalLongitude, decimalLatitude, year) # Select coordinate data
-#'
+
+survey_summary |>
+  kbl(caption = "Table 1. Comparison of official Delaware Bay spawning survey metrics and GBIF citizen science records.") |>
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"), full_width = TRUE)
 ```
 
-##  Convert to spatial objects and count modern occurrences near beaches
+## Spawning Beaches, 2 km Buffers, and GBIF Occurrences
+
+The interactive map below shows all 28 index beaches across Delaware and New Jersey, their 2 km spatial analysis buffers, and individual GBIF records. Toggle layers in the top-right control or click markers to inspect site-level GBIF counts within 2 km.
 
 ```{r}
-gbif_sf <- st_as_sf(gbif_df, coords = c("decimalLongitude", "decimalLatitude"), crs = 4326) # Convert occurrence data to spatial object
-beach_sf <- st_as_sf(beach_coords, coords = c("Longitude", "Latitude"), crs = 4326) # Convert beach coordinates to spatial object
-#'
-beach_buffers_2km <- st_buffer(st_transform(beach_sf, 32618), dist = 2000) # Create a 2 km buffer around each survey beach
-gbif_proj <- st_transform(gbif_sf, 32618) # Project occurrence data to match buffer crs
-#'
-gbif_trends <- gbif_proj |>
-  st_join(beach_buffers_2km, join = st_intersects) |> # Link GBIF points to beach buffers
-  st_drop_geometry() |>
-  drop_na(Beach_Name) |> # Only keep points within buffers
-  mutate(Decade = case_when(year >= 1970 & year < 1980 ~ "1970s", # Create decades
-                            year >= 1980 & year < 1990 ~ "1980s",
-                            year >= 1990 & year < 2000 ~ "1990s",
-                            year >= 2000 & year < 2010 ~ "2000s",
-                            year >= 2010 & year < 2020 ~ "2010s",
-                            year >= 2020 ~ "2020s-present")) |> 
-  group_by(Beach_Name, Decade, State) |>
-  summarise(Observation_Count = n(), .groups = "drop") # Summarize selected groups
-#'
-print(gbif_trends) # View decadal trends per survey beach
+#| label: leaflet-map
+# Summarize total GBIF observations per beach
+beach_totals <- gbif_complete |>
+  group_by(Beach_Name, State) |>
+  summarise(Total_GBIF = sum(Observation_Count), .groups = "drop")
+
+# Join totals to beach spatial points and transform 2 km buffers back to WGS84 for leaflet
+beaches_map_sf <- beach_coords |>
+  left_join(beach_totals, by = c("Beach_Name", "State")) |>
+  mutate(Total_GBIF = replace_na(Total_GBIF, 0)) |>
+  st_as_sf(coords = c("Longitude", "Latitude"), crs = 4326)
+
+buffers_wgs84 <- beaches_map_sf |>
+  st_transform(32618) |>
+  st_buffer(dist = 2000) |>
+  st_transform(4326)
+
+state_pal <- colorFactor(c("#0f766e", "#d97706"), domain = c("DE", "NJ"))
+
+leaflet() |>
+  addProviderTiles(providers$CartoDB.Positron) |>
+  addPolygons(
+    data = buffers_wgs84,
+    color = ~state_pal(State),
+    weight = 1.5,
+    fillOpacity = 0.15,
+    group = "2 km Buffers"
+  ) |>
+  addCircleMarkers(
+    data = beaches_map_sf,
+    radius = ~pmax(5, sqrt(Total_GBIF + 1) * 2.2),
+    color = ~state_pal(State),
+    fillOpacity = 0.85,
+    popup = ~paste0(
+      "<strong>", Beach_Name, " (", State, ")</strong><br/>",
+      "GBIF records within 2 km (1970–2026): ", Total_GBIF
+    ),
+    group = "Survey Beaches"
+  ) |>
+  addCircleMarkers(
+    data = gbif_sf,
+    radius = 3,
+    color = "#2563eb",
+    stroke = FALSE,
+    fillOpacity = 0.55,
+    popup = ~paste0("GBIF Observation Year: ", year),
+    group = "GBIF Occurrences"
+  ) |>
+  addLayersControl(
+    overlayGroups = c("Survey Beaches", "2 km Buffers", "GBIF Occurrences"),
+    options = layersControlOptions(collapsed = FALSE)
+  )
+
 ```
 
-# Results
+## Annual Spawning Activity Trends (1999–2019)
 
-Insert and explain awesome map of citizen science occurrence data, survey nesting sites, and a table comparing the two.
+In the official spawning survey, baywide female spawning activity remains fairly steady across most of the time series before reaching its highest level in 2019, while baywide male spawning activity rises more noticeably over time.
 
 ```{r}
-# Plot of historical occurrence data over all 28 beaches
-historical_plot <- ggplot(gbif_trends, aes(x = Decade, y = Observation_Count, group = Beach_Name, color = State)) +
-  geom_line(linewidth = 0.6, alpha = 0.7) + 
-  geom_point(size = 1.2) +                     
-  facet_wrap(~ Beach_Name, scales = "free_y", ncol = 4) + # 4 columns x 7 rows grid
-  theme_minimal(base_size = 8) +  # Shrink baseline fonts
-  labs(title = "Horseshoe Crab Occurrence Trends Across All 28 Survey Beaches (1970–2026)",
-       subtitle = "Decadal observation counts within 2km buffers",
-       x = "Decade",
-       y = "GBIF Occurrence Count") +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1, size = 6), # Tiny x labels  
-        axis.text.y = element_text(size = 6), # Tiny y labels
-        strip.text = element_text(face = "bold", size = 7), # Compact beach titles
-        strip.background = element_rect(fill = "gray95", color = NA), # Replace header background and remove border
-        panel.spacing = unit(0.4, "lines"), # Add space between subplots
-        legend.position = "bottom") # Increase horizontal space
-#'
-ggsave("historical_occurrence.png", plot = historical_plot, width = 12, height = 16, dpi = 300) # Save to prevent squishing
-#'
-historical_plot
+#| label: survey-trends-plot
+#| fig-width: 10
+#| fig-height: 4.5
+
+survey_long <- hsc_survey |>
+  select(
+    Year,
+    `Baywide Female` = `Baywide Female Spawning Activity`,
+    `Baywide Male` = `Baywide Male Spawning Activity`,
+    `DE Female` = `DE Female Spawning Activity`,
+    `NJ Female` = `NJ Female Spawning Activity`
+  ) |>
+  pivot_longer(-Year, names_to = "Metric", values_to = "Spawning_Activity")
+
+ggplot(survey_long, aes(x = Year, y = Spawning_Activity, color = Metric)) +
+  geom_line(linewidth = 0.9) +
+  geom_point(size = 1.8) +
+  scale_color_manual(values = c(
+    "Baywide Female" = "#0f766e",
+    "Baywide Male" = "#1d4ed8",
+    "DE Female" = "#2dd4bf",
+    "NJ Female" = "#d97706"
+  )) +
+  theme_minimal(base_size = 11) +
+  labs(
+    title = "Delaware Bay Horseshoe Crab Spawning Activity (1999–2019)",
+    subtitle = "Annual mean spawning density across Delaware, New Jersey, and baywide index beaches",
+    x = "Survey Year",
+    y = "Spawning Activity (crabs/m²)",
+    color = NULL
+  ) +
+  theme(legend.position = "bottom")
 ```
 
 # Conclusions
 
-Insert awesome conclusion about my findings and how they relate to the problem. Provide limitations and specify how I could go further.
+Spawning surveys provide standardized density tracking across index beaches, whereas citizen science records highlight where people observe horseshoe crabs along accessible shorelines—both of which matter for understanding nesting habitat and food availability for migratory shorebirds like the Red Knot. Citizen science data is strongly influenced by observer effort, public access, and the rise of mobile reporting platforms over time, rather than uniform survey sampling. In addition, 2 km beach buffers can overlap between neighboring beaches, and annual survey CSV metrics represent aggregated regional/baywide indices rather than individual beach counts. Future work could normalize GBIF records against total coastal observations, test how May water temperatures and lunar cycles align with spawning peaks, and compare pre- and post-harvest-restriction periods using formal statistical models.
 
 # References
 
-The Annual Horseshoe Crab Spawning Survey & GBIF
+- Atlantic States Marine Fisheries Commission (ASMFC) / Delaware Bay Horseshoe Crab Spawning Survey. (2026). Annual Horseshoe Crab Spawning Survey Dataset (1999–2019)
+- Global Biodiversity Information Facility (GBIF). (2026). Limulus polyphemus occurrence records in Delaware Bay (1970–2026). https://www.gbif.org/
+- Chamberlain, S., Oldoni, D., & Waller, J. (2026). rgbif: Interface to the Global Biodiversity Information Facility API. R package. https://docs.ropensci.org/rgbif/
