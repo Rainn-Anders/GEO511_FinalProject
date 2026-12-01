@@ -209,7 +209,7 @@ leaflet() |>
 
 ## Annual Spawning Activity Trends (1999–2019)
 
-In the official spawning survey, baywide female spawning activity remains fairly steady across most of the time series before reaching its highest level in 2019, while baywide male spawning activity rises more noticeably over time.
+In the official spawning survey, baywide female spawning activity remains fairly steady across most of the time series before reaching its highest level in 2019, while baywide male spawning activity rises more noticeably over time!
 
 ```{r}
 #| label: survey-trends-plot
