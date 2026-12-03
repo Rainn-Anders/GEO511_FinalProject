@@ -18,7 +18,7 @@ Because historical harvesting pressures drove steep population declines in the l
 
 ::: {.callout-note appearance="simple"}
 ## Project Scope
-This exploratory spatial analysis compares **1970–2026 GBIF citizen science occurrences** (within 2 km buffers of 28 index beaches) against **1999–2019 official Delaware Bay spawning survey metrics** to highlight trends, sampling differences, and ecological context rather than prove direct causal effect.
+This exploratory spatial analysis compares **1970–2026 GBIF citizen science occurrences** (within 2 km buffers of 28 beaches) against **1999–2019 official Delaware Bay spawning survey metrics** to highlight trends, sampling differences, and ecological context rather than prove direct causal effect.
 :::
 
 # Materials and methods
@@ -27,7 +27,7 @@ The study area was defined using 28 survey beach coordinates from the Delaware B
 
 
 ```{r}
-#| label: Load requried packages
+#| label: Load requireed packages
 #| message: false
 #| warning: false
 
@@ -51,48 +51,50 @@ knitr::opts_chunk$set(cache = TRUE) # Cache results for faster compiling
 #| message: false
 #| warning: false
 
-# Read official Delaware Bay spawning survey CSV from the data folder
+# Load the official Delaware Bay horseshoe crab spawning survey CSV from the data folder
 hsc_survey <- read_csv("data/Horseshoe_Crab_Spawning_Survey_20261107.csv", show_col_types = FALSE)
 
-# Create Delaware Bay coordinates table for the 28 surveyed beaches
-# Use https://www.gps-coordinates.net/ to find lat/long for each beach.
+# Build a tibble of coordinates for all 28 Delaware Bay beaches surveyed across DE and NJ
+# (coordinates sourced via https://www.gps-coordinates.net/)
 beach_coords <- tibble(
+  # Character vector of the 28 surveyed beach names
   Beach_Name = c(
+    # First 13 beaches are along the Delaware bayshore
     "Woodland Beach", "Pickering Beach", "Kitts Hummock", "Ted Harvey Wildlife Area",
     "Bowers Beach", "Bennetts Pier Beach", "Big Stone Beach", "Slaughter Beach",
     "Prime Hook Beach", "Fowler Beach", "Broadkill Beach", "Lewes Beach", "Cape Henlopen Point",
+    # Remaining 15 beaches are along the New Jersey bayshore
     "Fortescue Beach", "Gandys Beach", "Money Island", "East Point",
     "Moore's Beach", "Reeds Beach", "Cook's Beach", "Kimbles Beach",
     "Highs Beach", "Norbury's Landing", "Thompson's Beach",
     "Townbank", "North Cape May", "Pierces Point", "Sunset Beach"),
-  State = c(
-    rep("DE", 13),
-    rep("NJ", 15)),
+  # Repeat state codes to match the 13 Delaware beaches followed by 15 New Jersey beaches
+  State = c(rep("DE", 13),rep("NJ", 15)),
+  # Decimal latitudes (north) corresponding to each beach in Beach_Name order
   Latitude = c(
     39.3370, 39.1415, 39.1022, 39.0835, 39.0592, 39.0068, 38.9895, 38.9150,
     38.8682, 38.8520, 38.8280, 38.7830, 38.8020,
     39.2372, 39.2818, 39.2778, 39.1965, 39.1925, 39.1868, 39.1278, 39.1120,
     39.0985, 39.0768, 39.0620, 39.0435, 38.9912, 38.9725, 38.9370),
+  # Decimal longitudes (west, negative values) corresponding to each beach in Beach_Name order
   Longitude = c(
     -75.4740, -75.4095, -75.4005, -75.3940, -75.3970, -75.3582, -75.3180, -75.3060,
     -75.2440, -75.2280, -75.2070, -75.1480, -75.0930,
     -75.1765, -75.2345, -75.2388, -75.0278, -74.9740, -74.9605, -74.8965, -74.8912,
     -74.8910, -74.9125, -74.9218, -74.9355, -74.9635, -74.9610, -74.9585))
 
-# Retrieve georeferenced Limulus polyphemus occurrence records from GBIF
-hsc_gbif <- occ_data(
-  scientificName = "Limulus polyphemus",
-  decimalLatitude = "38.7,39.6",
-  decimalLongitude = "-75.6,-74.8",
-  hasCoordinate = TRUE,
-  year = "1970,2026",
-  limit = 3000
-)
+# Query GBIF via rgbif::occ_data() for American horseshoe crab (Limulus polyphemus) occurrences
+hsc_gbif <- occ_data(scientificName = "Limulus polyphemus", # Target species binomial name
+                     decimalLatitude = "38.7,39.6", # Restrict latitude to the Delaware Bay region (38.7°N to 39.6°N)
+                     decimalLongitude = "-75.6,-74.8", # Restrict longitude to the Delaware Bay region (75.6°W to 74.8°W)
+                     hasCoordinate = TRUE, # Return only records that include spatial coordinates
+                     year = "1970,2026", # Filter occurrence records from 1970 through 2026
+                     limit = 3000) # Request up to 3,000 matching occurrence records
 
-# Extract and filter valid coordinate records
+# Extract the occurrence data frame from the GBIF response object and clean columns
 gbif_df <- hsc_gbif$data |>
-  filter(!is.na(decimalLongitude) & !is.na(decimalLatitude)) |>
-  select(decimalLongitude, decimalLatitude, year)
+  filter(!is.na(decimalLongitude) & !is.na(decimalLatitude)) |> # Keep only rows where both longitude and latitude are non-missing
+  select(decimalLongitude, decimalLatitude, year) # Keep only longitude, latitude, and observation year for later analysis
 ```
 
 ```{r}
@@ -178,12 +180,6 @@ inside_buffer <- lengths(st_intersects(st_transform(gbif_sf, 32618), any_buffer_
 gbif_wgs84 <- gbif_sf |>
   mutate(Buffer_Status = if_else(inside_buffer, "Within 2 km Buffer", "Outside 2 km Buffer"))
 
-# Tigris state polygons (for coastline)
-
-coast <- states(cb = TRUE, resolution = "500k", year = 2023) |>
-  filter(STUSPS %in% c("DE", "NJ")) |>
-  st_transform(4326)
-
 state_pal <- colorFactor(palette = c("#2563eb", "#d97706"),
                          domain = c("DE", "NJ"))
 
@@ -196,14 +192,13 @@ gbif_popup <- sprintf("<strong>GBIF Occurrence</strong><br/>Status: <strong>%s</
 beach_popup <- sprintf("<strong>%s (%s)</strong><br/>GBIF records within 2 km (1970&ndash;2026): <strong>%s</strong>",
                         beaches_map_sf$Beach_Name, beaches_map_sf$State, beaches_map_sf$Total_GBIF)
 
+carto_key <- Sys.getenv("CARTO_API_KEY")
+
 leaflet(width = "100%", height = "520px", options = leafletOptions(minZoom = 8, maxZoom = 15)) |>
-  addProviderTiles(providers$CartoDB.Positron, group = "CartoDB Positron") |>
-  addPolygons(data = coast,
-              group = "Fallback Coastline",
-              fillColor = "#e2e8f0",
-              fillOpacity = 0.65,
-              color = "#475569",
-              weight = 1.2) |>
+  addTiles(
+    urlTemplate = paste0("https://{s}.basemaps.cartocdn.com/rastertiles/light_all/{z}/{x}/{y}.png?key=", carto_key),
+    attribution = "&copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors &copy; href='https://carto.com/attributions'>CARTO</a>",
+    group = "CartoDB Positron") |>
   addPolygons(data = buffers_wgs84,
               group = "2 km Buffers",
               color = ~state_pal(State),
@@ -240,7 +235,7 @@ leaflet(width = "100%", height = "520px", options = leafletOptions(minZoom = 8, 
             values = c("Within 2 km Buffer", "Outside 2 km Buffer"),
             title = "GBIF vs. 2 km Buffer",
             opacity = 0.9) |>
-  addLayersControl(overlayGroups = c("Tigris Counties","Fallback Coastline","2 km Buffers","GBIF Occurrences","Survey Beaches"),
+  addLayersControl(overlayGroups = c("2 km Buffers","GBIF Occurrences","Survey Beaches"),
     options = layersControlOptions(collapsed = TRUE))
 ```
 

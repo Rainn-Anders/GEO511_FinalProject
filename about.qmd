@@ -1,7 +1,37 @@
 ---
-title: "About"
+title: "Horseshoe Crab Fan Cam"
 ---
 
-About this site
-
 My name is Rainn and I'm here to say, I love horseshoe crabs in a major way!
+
+::: {layout-ncol="3" layout-gap="0.75rem"}
+![Spawning survey quadrat count](images/HCspawningsurvey.jpg)
+
+![Horseshoe crab gang](images/horseshoecrabgroup.jpg)
+
+![Red Knot beside a horseshoe crab](images/bffs.webp)
+
+![Horseshoe crab beach day](images/beachtime.jpg)
+
+![Horseshoe crab looking majestic](images/beautifulcreature.jpg)
+
+![Horseshoe crab catching rays](images/pbshorseshoecrab.jpg)
+
+![Horseshoe crab sideways mode](images/sidewaysss.jpg)
+
+![Teeny, tiny horseshoe crabs](images/teenytinyhorseshoecrabs.jpg)
+
+![Horseshoe crab on the move](images/thisguyismovin.jpg)
+:::
+
+## Photo Sources
+
+- Spawning Survey: https://wetlandsinstitute.org/conservation/horseshoe-crab-conservation/horseshoe-crab-spawning-surveys/
+- Crab Gang: https://ask.ifas.ufl.edu/publication/SG190 
+- Best Friends: https://abcbirds.org/news/state-legislation-wins-july-2025/ 
+- Majestic Crab: https://www.friendsofloverskey.org/the-incredible-importance-of-the-horseshoe-crab-natures-ancient-guardian
+- Basking Crab: https://www.pbs.org/wnet/nature/group/other-species/horseshoe-crab/
+- Sideways Crab: https://en.wikipedia.org/wiki/Atlantic_horseshoe_crab 
+- Beach Time Crab: https://ecori.org/endangered-species-protections-sought-for-prehistoric-creature/   
+- Teeny Tiny Crabs: https://provincetownindependent.org/top-stories/2020/01/23/horseshoe-crabs-in-comeback/
+- On-the-Move Crab: https://dep.nj.gov/dsr/environmental-trends/wildlife-populations-horseshoe-crab/
