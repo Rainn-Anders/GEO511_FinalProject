@@ -192,13 +192,10 @@ gbif_popup <- sprintf("<strong>GBIF Occurrence</strong><br/>Status: <strong>%s</
 beach_popup <- sprintf("<strong>%s (%s)</strong><br/>GBIF records within 2 km (1970&ndash;2026): <strong>%s</strong>",
                         beaches_map_sf$Beach_Name, beaches_map_sf$State, beaches_map_sf$Total_GBIF)
 
-carto_key <- Sys.getenv("CARTO_API_KEY")
-
 leaflet(width = "100%", height = "520px", options = leafletOptions(minZoom = 8, maxZoom = 15)) |>
-  addTiles(
-    urlTemplate = paste0("https://{s}.basemaps.cartocdn.com/rastertiles/light_all/{z}/{x}/{y}.png?key=", carto_key),
-    attribution = "&copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors &copy; href='https://carto.com/attributions'>CARTO</a>",
-    group = "CartoDB Positron") |>
+  addProviderTiles("Esri.WorldGrayCanvas", group = "Gray Canvas") |>
+  addProviderTiles("Esri.WorldTopoMap", group = "Topo") |>
+  addTiles(group = "OpenStreetMap") |>
   addPolygons(data = buffers_wgs84,
               group = "2 km Buffers",
               color = ~state_pal(State),
@@ -235,7 +232,9 @@ leaflet(width = "100%", height = "520px", options = leafletOptions(minZoom = 8, 
             values = c("Within 2 km Buffer", "Outside 2 km Buffer"),
             title = "GBIF vs. 2 km Buffer",
             opacity = 0.9) |>
-  addLayersControl(overlayGroups = c("2 km Buffers","GBIF Occurrences","Survey Beaches"),
+  addLayersControl(
+    baseGroups = c("Gray Canvas", "Topo", "OpenStreetMap"), # <-- ADDED
+    overlayGroups = c("2 km Buffers", "GBIF Occurrences", "Survey Beaches"),
     options = layersControlOptions(collapsed = TRUE))
 ```
 
