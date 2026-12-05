@@ -215,6 +215,33 @@ p_survey
 
 ## Beach-Level Occurrence Trends Across the 26 Official Survey Beaches
 
+Plotting decadal counts by beach reveals strong spatial heterogeneity: accessible, heavily visited beaches (such as Cape Henlopen Point, Lewes Beach, and Slaughter Beach in DE, or Reeds Beach in NJ) show steep post-2010 increases, whereas more remote marshes and beaches remain flat or near zero[cite: 15]. Crucially, because GBIF is opportunistic, these sharp late-decade increases largely reflect the rise of smartphone platforms (e.g., iNaturalist) and concentrated public/volunteer access rather than uniform biological abundance across every shoreline[cite: 15].
+
+```{r}
+#| label: beach-level-trends-plot
+#| fig-width: 11
+#| fig-height: 9
+
+p_beaches <- ggplot(gbif_complete, aes(x = Decade, y = Observation_Count, group = Beach_Name, color = State)) + # Initialize faceted decadal line plot across all 26 beaches
+  geom_line(linewidth = 0.75) + # Draw decadal trajectory line within each beach panel
+  geom_point(size = 1.5) + # Plot decadal observation counts as points
+  facet_wrap(~Beach_Name, ncol = 4, scales = "free_y") + # Create 4-column small multiples with independent y-axes
+  scale_color_manual(values = c("DE" = "#2563eb", "NJ" = "#d97706")) + # Color lines by state (blue for DE, amber for NJ)
+  theme_minimal(base_size = 9.5) + # Use compact minimal theme suitable for small multiples
+  theme( # Customize axis text, facet headers, and legend placement
+    axis.text.x = element_text(angle = 45, hjust = 1, size = 7), # Rotate decade labels 45 degrees to prevent overlap
+    strip.text = element_text(size = 8, face = "bold"), # Bold beach names in facet strip headers
+    legend.position = "bottom") + # Position state legend at bottom of figure
+  labs(title = "Beach-Level GBIF Citizen Science Trends Across 26 Official Survey Beaches (1970s–2020s)", # Main figure title
+       subtitle = "Each observation assigned to its single closest beach within ≤ 2 km (free y-axis scales)",
+       x = "Decade", # X-axis label
+       y = "GBIF Observations", # Y-axis label
+       color = "State") # Legend title
+
+p_beaches
+```
+## Beach-Level Occurrence Trends Across the 26 Official Survey Beaches
+
 Plotting decadal counts by beach reveals strong spatial heterogeneity: accessible, heavily visited beaches (such as Cape Henlopen Point, Lewes Beach, and Slaughter Beach in DE, or Reeds Beach in NJ) show steep post-2010 increases, whereas more remote marshes and beaches remain flat or near zero. Crucially, because GBIF is opportunistic, these sharp late-decade increases largely reflect the rise of smartphone platforms (e.g., iNaturalist) and concentrated public/volunteer access rather than uniform biological abundance across every shoreline.
 
 ```{r}
@@ -226,8 +253,7 @@ trend_levels <- c( # Define ordered trend category labels for consistent legend 
   "Increasing (> +0.25/dec)", # First level: positive decadal trend (emerald green)
   "Stable / Minimal Change", # Second level: flat/near-zero decadal trend (blue)
   "Decreasing (< -0.25/dec)", # Third level: negative decadal trend (red)
-  "No Records (0)" # Fourth level: zero nearby GBIF observations (slate gray)
-) # Close trend_levels vector
+  "No Records (0)") # Fourth level: zero nearby GBIF observations (slate gray)
 
 beaches_map_sf <- official_beach_coords |> # Join official survey beach coordinates with calculated trend statistics
   left_join(beach_trends, by = c("Beach_Name", "State")) |> # Merge trend slopes and categories by beach and state
