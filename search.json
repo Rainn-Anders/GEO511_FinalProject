@@ -4,42 +4,63 @@
     "href": "index.html",
     "title": "Modeling Horseshoe Crab Nesting Population Trends in Delaware Bay",
     "section": "",
-    "text": "How has the over-exploitation of the American Horseshoe Crab (Limulus polyphemus) for commercial and biomedical harvesting impacted their Delaware Bay spawning populations? One of the oldest extant marine lineages, these ‘living fossils’ play a pivotal role in coastal food webs across the bayshore. Migratory shorebirds—most notably the Red Knot (Calidris canutus rufa)—depend heavily on horseshoe crab eggs to refuel during their final spring stopover before completing their northward migration to Arctic breeding grounds (McGowan et al. 2011).\nHistorically exploited for fertilizer and livestock feed in the nineteenth and early twentieth centuries, horseshoe crabs experienced a sharp resurgence in harvesting pressure during the 1990s. Driven primarily by surging commercial demand for female crabs as bait in eel and whelk pot fisheries, alongside growing biomedical extraction of hemolymph for bacterial endotoxin testing in pharmaceuticals and medical devices (Berkson and Shuster 1999; Smith et al. 2009), this over-exploitation lead to steep population declines and cascading impacts on shorebird foraging (Botton et al. 2024). Thus, in 1998, the Atlantic States Marine Fisheries Commission (ASMFC) adopted its first Interstate Fishery Management Plan to mitigate further decline. Subsequent regulatory interventions have relieved regional harvest pressure, though more work is required to evaluate how effectively these restrictions support long-term population recovery and shorebird forage needs across the bay (ASMFC 1998).\nBecause historical harvesting pressures drove steep population declines in the late twentieth century (Botton et al. 2024), this project explores how spawning patterns appear across Delaware Bay following harvesting restrictions. By pairing historical citizen science occurrence records from the Global Biodiversity Information Facility (GBIF) with standardized annual spawning survey data, this analysis visualizes spatiotemporal changes across 28 Delaware and New Jersey nesting beaches.\n\n\n\n\n\n\nNoteProject Scope\n\n\n\nThis exploratory spatial analysis compares 1970–2026 GBIF citizen science occurrences (within 2 km buffers of 28 beaches) against 1999–2019 official Delaware Bay spawning survey metrics to highlight trends, sampling differences, and ecological context rather than prove direct causal effect."
+    "text": "How has the over-exploitation of the American Horseshoe Crab (Limulus polyphemus) for commercial and biomedical harvesting impacted their Delaware Bay spawning populations? One of the oldest extant marine lineages, these ‘living fossils’ play a pivotal role in coastal food webs across the bayshore. Migratory shorebirds—most notably the Red Knot (Calidris canutus rufa)—depend heavily on horseshoe crab eggs to refuel during their final spring stopover before completing their northward migration to Arctic breeding grounds (McGowan et al. 2011).\nHistorically exploited for fertilizer and livestock feed in the nineteenth and early twentieth centuries, horseshoe crabs experienced a sharp resurgence in harvesting pressure during the 1990s. Driven primarily by surging commercial demand for female crabs as bait in eel and whelk pot fisheries, alongside growing biomedical extraction of hemolymph for bacterial endotoxin testing in pharmaceuticals and medical devices (Berkson and Shuster 1999; Smith et al. 2009), this over-exploitation led to steep population declines and cascading impacts on shorebird foraging (Botton et al. 2022). Thus, in 1998, the Atlantic States Marine Fisheries Commission (ASMFC) adopted its first Interstate Fishery Management Plan to mitigate further decline. Subsequent regulatory interventions have relieved regional harvest pressure, though more work is required to evaluate how effectively these restrictions support long-term population recovery and shorebird forage needs across the bay (ASMFC 1998).\nBecause historical harvesting pressures drove steep population declines in the late twentieth century (Botton et al. 2022), this project explores how spawning patterns appear across Delaware Bay following harvesting restrictions. By pairing opportunistic citizen science occurrence records from the Global Biodiversity Information Facility (GBIF) with standardized annual spawning survey data, this analysis visualizes spatiotemporal changes across 26 Delaware and New Jersey nesting beaches.\n\n\n\n\n\n\nNoteProject Scope\n\n\n\nThis exploratory spatial analysis focuses on official Delaware Bay spawning survey beaches (13 in DE and 13 in NJ), and compares 1970–2026 opportunistic GBIF citizen science occurrences (assigned to their single nearest official survey beach within 2 km) against 1999–2019 standardized Delaware Bay spawning survey metrics to evaluate biological trends and spatial differences across beaches rather than prove direct causal effect."
   },
   {
-    "objectID": "index.html#dataset-comparison",
-    "href": "index.html#dataset-comparison",
+    "objectID": "index.html#study-area-and-data-acquisition",
+    "href": "index.html#study-area-and-data-acquisition",
     "title": "Modeling Horseshoe Crab Nesting Population Trends in Delaware Bay",
-    "section": "Dataset Comparison",
-    "text": "Dataset Comparison\n\n\n\nTable 1. Comparison of official Delaware Bay spawning survey metrics and GBIF citizen science records.\n\n\nSource\nTime Span\nSpatial Scope\nKey Metrics\n\n\n\n\nOfficial Spawning Survey (CSV)\n1999–2019 (21 survey years)\n17–26 surveyed beaches/yr (DE & NJ)\nBaywide Female & Male spawning activity, % May spawning, May water temp (°C), sex ratio\n\n\nCitizen Science / GBIF (rgbif)\n1970–2026 (6 decadal bins)\n28 index beaches + 2 km buffers\nGeoreferenced L. polyphemus observation counts inside 2 km beach buffers"
+    "section": "Study Area and Data Acquisition",
+    "text": "Study Area and Data Acquisition\nThis study focuses on the 26 official Delaware Bay spawning survey beaches. Standardized spawning metrics were loaded from the annual spawning survey dataset, which tracks 17–26 beaches annually (8–13 in DE and 9–13 in NJ, reaching 26 in 2009) using consistent quadrat/transect protocols. The rgbif package was then used to retrieve georeferenced citizen science observations of L. polyphemus across the Delaware Bay bounding box (38.7°N–39.6°N, -75.6°W to -74.8°W) from 1970 to 2026."
   },
   {
-    "objectID": "index.html#spawning-beaches-2-km-buffers-and-gbif-occurrences",
-    "href": "index.html#spawning-beaches-2-km-buffers-and-gbif-occurrences",
+    "objectID": "index.html#spatial-assignment-and-occurrence-trend-analysis",
+    "href": "index.html#spatial-assignment-and-occurrence-trend-analysis",
     "title": "Modeling Horseshoe Crab Nesting Population Trends in Delaware Bay",
-    "section": "Spawning Beaches, 2 km Buffers, and GBIF Occurrences",
-    "text": "Spawning Beaches, 2 km Buffers, and GBIF Occurrences\nThe interactive map below shows all 28 index beaches across Delaware and New Jersey, their 2 km spatial analysis buffers, and individual GBIF records. Toggle layers in the top-right control or click markers to inspect site-level GBIF counts within 2 km."
+    "section": "Spatial Assignment and Occurrence Trend Analysis",
+    "text": "Spatial Assignment and Occurrence Trend Analysis\nBoth the 26 official survey beach coordinates and the filtered GBIF records were projected to WGS 84 / UTM Zone 18N (EPSG:32618). To prevent neighboring beach buffers from overlapping and double-counting the same observation, each GBIF observation was matched to its single nearest beach using st_nearest_feature() and Euclidean distance to that beach was calculated via st_distance(). Observations located farther than 2,000 m (2 km) from their nearest beach were excluded so every shoreline point is counted at most once.\nGBIF shoreline records were then grouped into six decadal bins (1970s through 2020s-present) and joined against a complete grid of all 26 official survey beaches. To evaluate spawning population trajectories across the bay, decadal counts were plotted for each beach using multiple time series, and an OLS slope (lm(Observation_Count ~ Decade_Num)) was estimated for each beach to classify sites as increasing (\\(&gt; +0.25\\text{ obs/decade}\\)), stable, decreasing (\\(&lt; -0.25\\text{ obs/decade}\\)), or having no nearby records."
   },
   {
-    "objectID": "index.html#annual-spawning-activity-trends-19992019",
-    "href": "index.html#annual-spawning-activity-trends-19992019",
+    "objectID": "index.html#standardized-spawning-activity-trend-analysis",
+    "href": "index.html#standardized-spawning-activity-trend-analysis",
     "title": "Modeling Horseshoe Crab Nesting Population Trends in Delaware Bay",
-    "section": "Annual Spawning Activity Trends (1999–2019)",
-    "text": "Annual Spawning Activity Trends (1999–2019)\nIn the official spawning survey, baywide female spawning activity remains fairly steady across most of the time series before reaching its highest level in 2019, while baywide male spawning activity rises more noticeably over time."
+    "section": "Standardized Spawning Activity Trend Analysis",
+    "text": "Standardized Spawning Activity Trend Analysis\nBecause the official spawning survey spreadsheet aggregates annual density indices at the state and baywide levels across beaches per year rather than individual beach rows, annual mean spawning densities (\\(\\text{crabs/m}^2\\)) for Baywide Female, Baywide Male, Delaware Female, and New Jersey Female spawning activity were reshaped into long format (pivot_longer()). Multi-decadal spawning trajectories from 1999 to 2019 were visualized as annual time-series line plots alongside linear trend estimates to contrast standardized biological spawning shifts against opportunistic citizen science reporting patterns."
+  },
+  {
+    "objectID": "index.html#dataset-comparison-standardized-survey-vs.-opportunistic-citizen-science",
+    "href": "index.html#dataset-comparison-standardized-survey-vs.-opportunistic-citizen-science",
+    "title": "Modeling Horseshoe Crab Nesting Population Trends in Delaware Bay",
+    "section": "Dataset Comparison: Standardized Survey vs. Opportunistic Citizen Science",
+    "text": "Dataset Comparison: Standardized Survey vs. Opportunistic Citizen Science\n\n\n\nTable 1. Comparison of standardized Delaware Bay spawning survey metrics and opportunistic GBIF citizen science records.\n\n\nSource\nSampling Design\nTime Span\nSpatial Resolution\nKey Metrics\n\n\n\n\nOfficial Spawning Survey (CSV)\nStandardized quadrat/transect survey (consistent effort)\n1999–2019 (21 annual surveys)\nAggregated Baywide, DE, and NJ metrics across 17–26 beaches/yr (up to 26 in 2009)\nFemale & Male spawning activity (crabs/m²), sex ratio, % May spawning, May water temp (°C)\n\n\nCitizen Science / GBIF (rgbif)\nOpportunistic presence-only records (effort unstandardized)\n1970–2026 (6 decadal bins)\n26 official survey beaches (single nearest beach within ≤ 2 km threshold)\nUnique georeferenced L. polyphemus counts and decadal slope per beach"
+  },
+  {
+    "objectID": "index.html#annual-standardized-spawning-activity-trends-19992019",
+    "href": "index.html#annual-standardized-spawning-activity-trends-19992019",
+    "title": "Modeling Horseshoe Crab Nesting Population Trends in Delaware Bay",
+    "section": "Annual Standardized Spawning Activity Trends (1999–2019)",
+    "text": "Annual Standardized Spawning Activity Trends (1999–2019)\nBecause the official Delaware Bay survey uses standardized beach sampling protocols across 17–26 surveyed beaches each year, upward movements in spawning density reflect real biological changes rather than reporting surges. Across 1999–2019, Baywide Male Spawning Activity shows a statistically significant upward trend (rising from \\(2.50\\text{ crabs/m}^2\\) in 1999 to \\(6.75\\text{ crabs/m}^2\\) in 2019; slope \\(+0.081\\text{ crabs/m}^2\\text{/yr}\\), \\(p = 0.026\\)), driving the baywide male-to-female sex ratio up from \\(3.2\\) to \\(5.5\\) males per female (\\(p &lt; 0.0001\\)). By contrast, Baywide Female Spawning Activity remained relatively steady across the two decades (mean \\(0.81\\text{ crabs/m}^2\\), slope \\(-0.001\\text{ crabs/m}^2\\text{/yr}\\), \\(p = 0.851\\)) before reaching a series peak of \\(1.23\\text{ crabs/m}^2\\) in 2019, driven largely by higher female densities along New Jersey beaches."
+  },
+  {
+    "objectID": "index.html#beach-level-occurrence-trends-across-the-26-official-survey-beaches",
+    "href": "index.html#beach-level-occurrence-trends-across-the-26-official-survey-beaches",
+    "title": "Modeling Horseshoe Crab Nesting Population Trends in Delaware Bay",
+    "section": "Beach-Level Occurrence Trends Across the 26 Official Survey Beaches",
+    "text": "Beach-Level Occurrence Trends Across the 26 Official Survey Beaches\nPlotting decadal counts by beach reveals strong spatial heterogeneity: accessible, heavily visited beaches (such as Cape Henlopen Point, Lewes Beach, and Slaughter Beach in DE, or Reeds Beach in NJ) show steep post-2010 increases, whereas more remote marshes and beaches remain flat or near zero. Crucially, because GBIF is opportunistic, these sharp late-decade increases largely reflect the rise of smartphone platforms (e.g., iNaturalist) and concentrated public/volunteer access rather than uniform biological abundance across every shoreline."
   },
   {
     "objectID": "about.html",
     "href": "about.html",
     "title": "Horseshoe Crab Fan Cam",
     "section": "",
-    "text": "My name is Rainn and I’m here to say, I love horseshoe crabs in a major way!"
+    "text": "My name is Rainn and I’m here to say, I love horseshoe crabs in a major way![cite: 9]"
   },
   {
     "objectID": "about.html#photo-sources",
     "href": "about.html#photo-sources",
     "title": "Horseshoe Crab Fan Cam",
     "section": "Photo Sources",
-    "text": "Photo Sources\n\nSpawning Survey: https://wetlandsinstitute.org/conservation/horseshoe-crab-conservation/horseshoe-crab-spawning-surveys/\nCrab Gang: https://ask.ifas.ufl.edu/publication/SG190\nBest Friends: https://abcbirds.org/news/state-legislation-wins-july-2025/\nMajestic Crab: https://www.friendsofloverskey.org/the-incredible-importance-of-the-horseshoe-crab-natures-ancient-guardian\nBasking Crab: https://www.pbs.org/wnet/nature/group/other-species/horseshoe-crab/\nSideways Crab: https://en.wikipedia.org/wiki/Atlantic_horseshoe_crab\nBeach Time Crab: https://ecori.org/endangered-species-protections-sought-for-prehistoric-creature/\n\nTeeny Tiny Crabs: https://provincetownindependent.org/top-stories/2020/01/23/horseshoe-crabs-in-comeback/\nOn-the-Move Crab: https://dep.nj.gov/dsr/environmental-trends/wildlife-populations-horseshoe-crab/"
+    "text": "Photo Sources\n\nSpawning Survey: The Wetlands Institute\nCrab Gang: UF/IFAS Extension\nBest Friends: American Bird Conservancy\nMajestic Crab: Friends of Lovers Key\nBasking Crab: PBS Nature\nSideways Crab: Wikipedia — Atlantic Horseshoe Crab\nBeach Time Crab: ecoRI News\nTeeny Tiny Crabs: The Provincetown Independent\nOn-the-Move Crab: NJDEP Division of Science and Research[cite: 9]\n\n\n\n\n\n\n\nNoteAI Assistance Disclosure\n\n\n\n\n\nGemini AI was used during this project as a coding collaborator to help troubleshoot R/Quarto code, structure explanations, and format reference links. However, data selection, spatial choices, and final review were completed by the author."
   },
   {
     "objectID": "data/Readme.html",
