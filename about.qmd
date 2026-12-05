@@ -2,7 +2,7 @@
 title: "Horseshoe Crab Fan Cam"
 ---
 
-My name is Rainn and I'm here to say, I love horseshoe crabs in a major way!
+My name is Rainn and I'm here to say, I love horseshoe crabs in a major way![cite: 9]
 
 ::: {layout-ncol="3" layout-gap="0.75rem"}
 ![Spawning survey quadrat count](images/HCspawningsurvey.jpg)
@@ -26,12 +26,18 @@ My name is Rainn and I'm here to say, I love horseshoe crabs in a major way!
 
 ## Photo Sources
 
-- Spawning Survey: https://wetlandsinstitute.org/conservation/horseshoe-crab-conservation/horseshoe-crab-spawning-surveys/
-- Crab Gang: https://ask.ifas.ufl.edu/publication/SG190 
-- Best Friends: https://abcbirds.org/news/state-legislation-wins-july-2025/ 
-- Majestic Crab: https://www.friendsofloverskey.org/the-incredible-importance-of-the-horseshoe-crab-natures-ancient-guardian
-- Basking Crab: https://www.pbs.org/wnet/nature/group/other-species/horseshoe-crab/
-- Sideways Crab: https://en.wikipedia.org/wiki/Atlantic_horseshoe_crab 
-- Beach Time Crab: https://ecori.org/endangered-species-protections-sought-for-prehistoric-creature/   
-- Teeny Tiny Crabs: https://provincetownindependent.org/top-stories/2020/01/23/horseshoe-crabs-in-comeback/
-- On-the-Move Crab: https://dep.nj.gov/dsr/environmental-trends/wildlife-populations-horseshoe-crab/
+- Spawning Survey: [The Wetlands Institute](https://wetlandsinstitute.org/conservation/horseshoe-crab-conservation/horseshoe-crab-spawning-surveys/)
+- Crab Gang: [UF/IFAS Extension](https://ask.ifas.ufl.edu/publication/SG190)
+- Best Friends: [American Bird Conservancy](https://abcbirds.org/news/state-legislation-wins-july-2025/)
+- Majestic Crab: [Friends of Lovers Key](https://www.friendsofloverskey.org/the-incredible-importance-of-the-horseshoe-crab-natures-ancient-guardian)
+- Basking Crab: [PBS Nature](https://www.pbs.org/wnet/nature/group/other-species/horseshoe-crab/)
+- Sideways Crab: [Wikipedia — Atlantic Horseshoe Crab](https://en.wikipedia.org/wiki/Atlantic_horseshoe_crab)
+- Beach Time Crab: [ecoRI News](https://ecori.org/endangered-species-protections-sought-for-prehistoric-creature/)
+- Teeny Tiny Crabs: [The Provincetown Independent](https://provincetownindependent.org/top-stories/2020/01/23/horseshoe-crabs-in-comeback/)
+- On-the-Move Crab: [NJDEP Division of Science and Research](https://dep.nj.gov/dsr/environmental-trends/wildlife-populations-horseshoe-crab/)[cite: 9]
+
+::: {.callout-note collapse="true"}
+## AI Assistance Disclosure
+
+Gemini AI was used during this project as a coding collaborator to help troubleshoot R/Quarto code, structure explanations, and format reference links. However, data selection, spatial choices, and final review were completed by the author.
+:::
