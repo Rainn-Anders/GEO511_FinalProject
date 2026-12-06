@@ -15,11 +15,11 @@ How has the over-exploitation of the American Horseshoe Crab (*Limulus polyphemu
 
 Historically exploited for fertilizer and livestock feed in the nineteenth and early twentieth centuries, horseshoe crabs experienced a sharp resurgence in harvesting pressure during the 1990s. Driven primarily by surging commercial demand for female crabs as bait in eel and whelk pot fisheries, alongside growing biomedical extraction of hemolymph for bacterial endotoxin testing in pharmaceuticals and medical devices (Berkson and Shuster 1999; Smith et al. 2009), this over-exploitation led to steep population declines and cascading impacts on shorebird foraging (Botton et al. 2022). Thus, in 1998, the Atlantic States Marine Fisheries Commission (ASMFC) adopted its first Interstate Fishery Management Plan to mitigate further decline. Subsequent regulatory interventions have relieved regional harvest pressure, though more work is required to evaluate how effectively these restrictions support long-term population recovery and shorebird forage needs across the bay (ASMFC 1998).
 
-Because historical harvesting pressures drove steep population declines in the late twentieth century (Botton et al. 2022), this project explores how spawning patterns appear across Delaware Bay following harvesting restrictions. By pairing opportunistic citizen science occurrence records from the Global Biodiversity Information Facility (GBIF) with standardized annual spawning survey data, this analysis visualizes spatiotemporal changes across 26 Delaware and New Jersey nesting beaches.
+Because harvesting pressures drove steep population declines in the late twentieth century (Botton et al. 2022), this project explores nesting patterns across Delaware Bay following harvesting restrictions. By pairing opportunistic citizen science occurrence records from the Global Biodiversity Information Facility (GBIF) with standardized annual spawning survey data, this analysis visualizes spatiotemporal changes across 26 Delaware and New Jersey nesting beaches.
 
 ::: {.callout-note appearance="simple"}
 ## Project Scope
-This exploratory spatial analysis focuses on **official Delaware Bay spawning survey beaches** (13 in DE and 13 in NJ), and compares **1970–2026 opportunistic GBIF citizen science occurrences** (assigned to their single nearest official survey beach within 2 km) against **1999–2019 standardized Delaware Bay spawning survey metrics** to evaluate biological trends and spatial differences across beaches rather than prove direct causal effect.
+This exploratory spatial analysis focuses on **official Delaware Bay spawning survey beaches** (13 in DE and 13 in NJ), and compares **1970–2026 opportunistic GBIF citizen science occurrences** against **1999–2019 standardized Delaware Bay spawning survey metrics** to evaluate biological trends and spatial differences across beaches rather than prove direct causal effect.
 :::
 
 # Materials and Methods
@@ -63,7 +63,7 @@ knitr::opts_chunk$set(cache = TRUE) # Enable chunk caching for faster document r
 #| message: false
 #| warning: false
 
-hsc_survey <- read_csv("data/Horseshoe_Crab_Spawning_Survey_20261013.csv", show_col_types = FALSE) # Read official spawning survey CSV without column type messages
+hsc_survey <- read_csv("data/Horseshoe_Crab_Spawning_Survey_20261013.csv", show_col_types = FALSE) # Read official spawning survey CSV
 
 official_beach_coords <- tibble( # Create tibble storing coordinates for the 26 official survey beaches
   Beach_Name = c( "Woodland Beach", "Pickering Beach", "Kitts Hummock", "Ted Harvey Wildlife Area", # DE
@@ -78,7 +78,7 @@ official_beach_coords <- tibble( # Create tibble storing coordinates for the 26 
     38.9150, 38.8682, 38.8520, 38.8280, 38.7830, 38.8020, 
     39.2372, 39.2818, 39.2778, 39.1965, 39.1925, 39.1868, 39.1278,
     39.1120, 39.0985, 39.0768, 39.0620, 39.0435, 38.9725),
-  Longitude = c( # Define decimal degree longitudes (WGS84, negative west) in matching beach order
+  Longitude = c( # Define decimal degree longitudes (WGS84) in matching beach order
     -75.4740, -75.4095, -75.4005, -75.3940, -75.3970, -75.3582, -75.3180, 
     -75.3060, -75.2440, -75.2280, -75.2070, -75.1480, -75.1765, 
     -75.2345, -75.2388, -75.0278, -74.8910, -74.9125, -74.9218, -74.9355, 
@@ -201,7 +201,7 @@ p_survey <- ggplot(survey_long, aes(x = Year, y = Spawning_Activity, color = Met
   scale_color_manual(values = c("Baywide Female" = "#0f766e", # Teal for baywide females
                                 "Baywide Male" = "#1d4ed8", # Royal blue for baywide males
                                 "DE Female" = "#2dd4bf", # Light aqua for Delaware females
-                                "NJ Female" = "#d97706")) + # Amber for New Jersey females (added missing '+' here)
+                                "NJ Female" = "#d97706")) + # Amber for New Jersey females
   theme_minimal(base_size = 11) + # Apply clean minimal theme
   labs(title = "Standardized Delaware Bay Horseshoe Crab Spawning Activity (1999–2019)", # Main chart title
        subtitle = "Annual mean spawning density across Delaware, New Jersey, and baywide surveyed beaches (17–26 beaches/yr)",
@@ -215,7 +215,7 @@ p_survey
 
 ## Beach-Level Occurrence Trends Across the 26 Official Survey Beaches
 
-Plotting decadal counts by beach reveals strong spatial heterogeneity: accessible, heavily visited beaches (such as Cape Henlopen Point, Lewes Beach, and Slaughter Beach in DE, or Reeds Beach in NJ) show steep post-2010 increases, whereas more remote marshes and beaches remain flat or near zero[cite: 15]. Crucially, because GBIF is opportunistic, these sharp late-decade increases largely reflect the rise of smartphone platforms (e.g., iNaturalist) and concentrated public/volunteer access rather than uniform biological abundance across every shoreline[cite: 15].
+Plotting decadal counts by beach reveals strong spatial heterogeneity: accessible, heavily visited beaches (such as Cape Henlopen Point, Lewes Beach, and Slaughter Beach in DE, or Reeds Beach in NJ) show steep post-2010 increases, whereas more remote marshes and beaches remain flat or near zero. Crucially, because GBIF is opportunistic, these sharp late-decade increases largely reflect the rise of smartphone platforms (e.g., iNaturalist) and concentrated public/volunteer access rather than uniform biological abundance across every shoreline.
 
 ```{r}
 #| label: beach-level-trends-plot
@@ -250,10 +250,10 @@ Plotting decadal counts by beach reveals strong spatial heterogeneity: accessibl
 #| warning: false
 
 trend_levels <- c( # Define ordered trend category labels for consistent legend and color mapping
-  "Increasing (> +0.25/dec)", # First level: positive decadal trend (emerald green)
-  "Stable / Minimal Change", # Second level: flat/near-zero decadal trend (blue)
-  "Decreasing (< -0.25/dec)", # Third level: negative decadal trend (red)
-  "No Records (0)") # Fourth level: zero nearby GBIF observations (slate gray)
+  "Increasing (> +0.25/dec)", # First level: positive decadal trend
+  "Stable / Minimal Change", # Second level: flat/near-zero decadal trend
+  "Decreasing (< -0.25/dec)", # Third level: negative decadal trend
+  "No Records (0)") # Fourth level: zero nearby GBIF observations
 
 beaches_map_sf <- official_beach_coords |> # Join official survey beach coordinates with calculated trend statistics
   left_join(beach_trends, by = c("Beach_Name", "State")) |> # Merge trend slopes and categories by beach and state
@@ -272,33 +272,27 @@ gbif_wgs84 <- gbif_assigned |> # Prepare individual GBIF records for interactive
     Buffer_Status = if_else( # Build detailed hover tooltip text
       Within_2km, # Condition: within 2 km of nearest beach
       paste0("Assigned to ", Nearest_Beach, " (≤ 2 km)"), # Label showing assigned nearest beach
-      "Excluded (> 2 km from any beach)" # Label for offshore/distant excluded points
-    ), # Close if_else for Buffer_Status
+      "Excluded (> 2 km from any beach)"), # Label for offshore/distant excluded points
     Point_Group = factor( # Enforce explicit level order for GBIF inclusion status
       if_else(Within_2km, "Within 2 km (Assigned)", "Excluded (> 2 km)"), # Binary assignment status
-      levels = c("Within 2 km (Assigned)", "Excluded (> 2 km)") # Desired order for palette and legend
-    ) # Close factor for Point_Group
-  ) # Close mutate block
+      levels = c("Within 2 km (Assigned)", "Excluded (> 2 km)"))) # Desired order for palette and legend
 
 trend_pal <- colorFactor( # Define categorical color palette for beach trend classes in explicit factor order
   palette = c("#059669", "#2563eb", "#dc2626", "#64748b"), # Emerald green, blue, red, slate gray
   domain = trend_levels, # Lock palette domain to all four categories
-  ordered = TRUE # Preserve exact level order instead of sorting alphabetically
-) # Close trend_pal definition
+  ordered = TRUE) # Preserve exact level order instead of sorting alphabetically
 
 buffer_pal <- colorFactor( # Define color palette for GBIF point inclusion status in explicit order
   palette = c("#FFD326", "#94a3b8"), # Yellow for assigned points within 2 km, slate gray for excluded points
   domain = c("Within 2 km (Assigned)", "Excluded (> 2 km)"), # Lock domain to both status categories
-  ordered = TRUE # Preserve exact level order instead of sorting alphabetically
-) # Close buffer_pal definition
+  ordered = TRUE) # Preserve exact level order instead of sorting alphabetically
 
 gbif_popup <- sprintf( # Format HTML click popups for individual GBIF occurrence markers
   "<strong>GBIF Occurrence (%s)</strong><br/>Status: <strong>%s</strong><br/>Nearest Beach: %s (%.0f m)", # HTML popup template
   gbif_wgs84$year, # Insert observation year
   gbif_wgs84$Point_Group, # Insert inclusion/exclusion status
   gbif_wgs84$Nearest_Beach, # Insert nearest beach name
-  gbif_wgs84$Dist_m # Insert distance in meters to nearest beach
-) # Close sprintf for gbif_popup
+  gbif_wgs84$Dist_m) # Insert distance in meters to nearest beach
 
 beach_popup <- sprintf( # Format HTML click popups for the official survey beach markers
   "<strong>%s (%s)</strong><br/>Trend Class: <strong>%s</strong><br/>Decadal Slope: <strong>%+.2f obs/decade</strong><br/>Unique GBIF Records (≤ 2 km): <strong>%d</strong>", # HTML popup template
@@ -306,24 +300,22 @@ beach_popup <- sprintf( # Format HTML click popups for the official survey beach
   beaches_map_sf$State, # Insert state code
   beaches_map_sf$Trend_Category, # Insert trend classification
   beaches_map_sf$Slope_per_Decade, # Insert signed decadal slope
-  beaches_map_sf$Total_GBIF # Insert total unique GBIF count within 2 km
-) # Close sprintf for beach_popup
+  beaches_map_sf$Total_GBIF) # Insert total unique GBIF count within 2 km
 
 leaflet(width = "100%", height = "540px", options = leafletOptions(minZoom = 8, maxZoom = 15)) |> # Initialize Leaflet widget with zoom bounds
   addProviderTiles("Esri.WorldGrayCanvas", group = "Gray Canvas") |> # Add clean light gray basemap option
   addProviderTiles("Esri.WorldTopoMap", group = "Topo") |> # Add topographic basemap option
   addTiles(group = "OpenStreetMap") |> # Add standard OpenStreetMap basemap option
   addPolygons( # Render 2 km reference circles around official survey beaches
-    data = buffers_wgs84, # Supply WGS84 buffer polygons
+    data = buffers_wgs84, # WGS84 buffer polygons
     group = "2 km Reference Circles", # Assign layer group name for toggle control
     color = "#475569", # Set polygon border stroke color
     weight = 1.0, # Set polygon border line width
     opacity = 0.65, # Set border opacity
     fillColor = "#94a3b8", # Set subtle polygon fill color
-    fillOpacity = 0.08 # Keep fill highly transparent so points remain legible
-  ) |> # Close addPolygons
+    fillOpacity = 0.08) |> # Keep fill highly transparent so points remain legible
   addCircleMarkers( # Plot individual GBIF occurrence records
-    data = gbif_wgs84, # Supply WGS84 GBIF point layer
+    data = gbif_wgs84, # WGS84 GBIF point layer
     group = "GBIF Occurrences", # Assign layer group name for toggle control
     radius = 3.2, # Set small marker radius for individual occurrences
     color = "#ffffff", # Add thin white outline around markers
@@ -331,10 +323,9 @@ leaflet(width = "100%", height = "540px", options = leafletOptions(minZoom = 8, 
     fillColor = ~buffer_pal(Point_Group), # Color points by ≤ 2 km inclusion status
     fillOpacity = 0.75, # Set semi-transparent marker fill
     label = ~paste0(Buffer_Status, " [", year, "]"), # Display hover tooltip with assignment and year
-    popup = gbif_popup # Attach HTML click popup
-  ) |> # Close addCircleMarkers for GBIF points
+    popup = gbif_popup) |> # Attach HTML click popup
   addCircleMarkers( # Plot the official survey beaches scaled by total records and colored by trend
-    data = beaches_map_sf, # Supply WGS84 beach point layer
+    data = beaches_map_sf, # WGS84 beach point layer
     group = "Beach Trend Markers", # Assign layer group name for toggle control
     radius = ~pmax(6, sqrt(Total_GBIF + 1) * 2.1), # Scale marker radius by square root of total observations
     color = "#ffffff", # Add crisp white border around beach markers
@@ -342,35 +333,31 @@ leaflet(width = "100%", height = "540px", options = leafletOptions(minZoom = 8, 
     fillColor = ~trend_pal(Trend_Category), # Fill beach markers according to decadal trend direction
     fillOpacity = 0.92, # Set high opacity so beach markers stand out clearly
     label = ~paste0(Beach_Name, " (", State, "): ", Trend_Category), # Display beach name and trend on hover
-    popup = beach_popup # Attach detailed HTML popup on click
-  ) |> # Close addCircleMarkers for beaches
+    popup = beach_popup) |> # Attach detailed HTML popup on click
   addScaleBar(position = "bottomleft", options = scaleBarOptions(imperial = FALSE)) |> # Add metric scale bar in bottom-left corner
   addLegend( # Add legend explaining beach trend colors
     position = "bottomright", # Place legend in bottom-right corner
     pal = trend_pal, # Reference beach trend color palette
     values = trend_levels, # Supply ordered legend category labels
     title = "Beach GBIF Trend (1970s–2020s)", # Set legend header
-    opacity = 0.9 # Set legend background opacity
-  ) |> # Close beach trend legend
+    opacity = 0.9) |> # Set legend background opacity
   addLegend( # Add legend explaining GBIF spatial threshold status
     position = "topright", # Place legend in top-right corner
     pal = buffer_pal, # Reference GBIF point color palette
     values = c("Within 2 km (Assigned)", "Excluded (> 2 km)"), # Supply GBIF status labels
     title = "GBIF Spatial Assignment", # Set legend header
-    opacity = 0.9 # Set legend background opacity
-  ) |> # Close GBIF status legend
+    opacity = 0.9) |> # Set legend background opacity
   addLayersControl( # Add interactive layer switcher control
     baseGroups = c("Gray Canvas", "Topo", "OpenStreetMap"), # Allow switching between three basemaps
     overlayGroups = c("Beach Trend Markers", "2 km Reference Circles", "GBIF Occurrences"), # Allow toggling data layers on/off
-    options = layersControlOptions(collapsed = TRUE) # Collapse control menu by default to save map space
-  ) # Close addLayersControl
+    options = layersControlOptions(collapsed = TRUE)) # Collapse control menu by default to save map space
 ```
 
 # Conclusions
 
-Taken together, these standardized survey and citizen science patterns shed light on how Delaware Bay horseshoe crab populations have responded since the 1998 ASMFC harvest restrictions—and what that trajectory means for migratory shorebirds like the Red Knot (*Calidris canutus rufa*). Because the 1999–2019 official survey uses consistent, standardized beach protocols across 17–26 surveyed beaches annually, the steady upward trend in baywide male spawning density and the 2019 peak in female spawning density indicate genuine biological stabilization and partial recovery following late-twentieth-century over-exploitation. However, the much slower rebound in female spawning activity compared to males remains ecologically critical: Red Knots depend directly on abundant female egg deposition during their spring stopover, meaning continued female recovery is essential to sustaining baywide shorebird forage needs.
+Taken together, these standardized survey and citizen science patterns shed light on how Delaware Bay horseshoe crab populations have responded since the 1998 ASMFC harvest restrictions—and what that trajectory means for migratory shorebirds like the Red Knot. Because the 1999–2019 official survey uses consistent, standardized beach protocols across 17–26 surveyed beaches annually, the steady upward trend in baywide male spawning density and the 2019 peak in female spawning density indicate genuine biological stabilization and partial recovery following late-twentieth-century over-exploitation. However, the much slower rebound in female spawning activity compared to males remains ecologically critical. As Red Knots depend directly on abundant female egg deposition during their spring stopover, continued female recovery is essential to sustaining baywide shorebird forage needs.
 
-At the same time, this study highlights key methodological and dataset limitations when pairing standardized monitoring with opportunistic citizen science records. Unlike standardized surveys, GBIF occurrences are presence-only records heavily shaped by observer effort, public shoreline access, and the post-2010 rise of mobile reporting platforms such as iNaturalist. This explains why positive decadal GBIF trends cluster around popular, accessible beaches (such as Cape Henlopen Point, Lewes Beach, Slaughter Beach, and Reeds Beach) rather than remote marsh shorelines. While assigning each GBIF point to its single nearest official survey beach within a 2 km cutoff eliminates double-counting across overlapping beach zones, the official annual survey CSV used here provides aggregated state and baywide indices across 17–26 beaches per year rather than raw beach-by-beach density counts, preventing direct site-level comparison between standardized spawning density and citizen science reporting.
+Additionally, this study highlights key methodological and dataset limitations when pairing standardized monitoring with opportunistic citizen science records. Unlike standardized surveys, GBIF occurrences are presence-only records heavily shaped by observer effort, public shoreline access, and the post-2010 rise of mobile reporting platforms such as iNaturalist. This explains why positive decadal GBIF trends cluster around popular, accessible beaches (such as Cape Henlopen Point, Lewes Beach, Slaughter Beach, and Reeds Beach) rather than remote marsh shorelines. While assigning each GBIF point to its single nearest official survey beach within a 2 km cutoff eliminates double-counting across overlapping beach zones, the official annual survey CSV used here provides aggregated state and baywide indices across 17–26 beaches per year rather than raw beach-by-beach density counts, preventing direct site-level comparison between standardized spawning density and citizen science reporting.
 
 Future work could build directly on this spatial framework by incorporating beach-level spawning survey records alongside effort-normalized citizen science metrics (such as accounting for total coastal observer activity) to separate true local abundance shifts from reporting bias. Additionally, testing how environmental drivers in the survey dataset—such as May water temperatures and lunar cycle timing—interact with female spawning peaks across individual beaches would help clarify where and when egg availability is strongest for migrating shorebirds.
 
