@@ -2,7 +2,7 @@
 title: "Horseshoe Crab Fan Cam"
 ---
 
-My name is Rainn and I'm here to say, I love horseshoe crabs in a major way![cite: 9]
+My name is Rainn and I'm here to say, I love horseshoe crabs in a major way!
 
 ::: {layout-ncol="3" layout-gap="0.75rem"}
 ![Spawning survey quadrat count](images/HCspawningsurvey.jpg)
@@ -34,10 +34,10 @@ My name is Rainn and I'm here to say, I love horseshoe crabs in a major way![cit
 - Sideways Crab: [Wikipedia — Atlantic Horseshoe Crab](https://en.wikipedia.org/wiki/Atlantic_horseshoe_crab)
 - Beach Time Crab: [ecoRI News](https://ecori.org/endangered-species-protections-sought-for-prehistoric-creature/)
 - Teeny Tiny Crabs: [The Provincetown Independent](https://provincetownindependent.org/top-stories/2020/01/23/horseshoe-crabs-in-comeback/)
-- On-the-Move Crab: [NJDEP Division of Science and Research](https://dep.nj.gov/dsr/environmental-trends/wildlife-populations-horseshoe-crab/)[cite: 9]
+- On-the-Move Crab: [NJDEP Division of Science and Research](https://dep.nj.gov/dsr/environmental-trends/wildlife-populations-horseshoe-crab/)
 
 ::: {.callout-note collapse="true"}
 ## AI Assistance Disclosure
 
-Gemini AI was used during this project as a coding collaborator to help troubleshoot R/Quarto code, structure explanations, and format reference links. However, data selection, spatial choices, and final review were completed by the author.
+Gemini AI was used during this project as a coding collaborator to help troubleshoot R/Quarto code and format reference links. However, data selection, spatial analysis, and final review were completed by the author.
 :::
